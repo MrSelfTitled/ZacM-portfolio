@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zac Main ~ Visual Portfolio</title>
+  <title>Zac Main ~ Filmmaker &amp; Music Video Director</title>
+  <meta name="description" content="Zac Main is a filmmaker making music videos and personal films. Watch the showreel and browse recent work.">
   <style>
     * {
       margin: 0;
@@ -22,14 +23,18 @@
     header {
       background-color: #000;
       color: #f9f236;
-      padding: 20px 0;
+      padding: 12px 0;
       text-align: center;
       border-bottom: 2px dashed #f9f236;
       text-shadow: 1px 1px 2px #000;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     nav ul {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       list-style: none;
       gap: 20px;
@@ -46,6 +51,18 @@
       color: #ffffff;
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    .portfolio-item:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 4px;
+    }
+
+    /* keeps anchored sections from hiding under the sticky header */
+    section {
+      scroll-margin-top: 90px;
+    }
+
     .hero {
       background: url('images/GIF FOR WEBSITE.gif') center/cover no-repeat;
       height: 80vh;
@@ -55,6 +72,7 @@
       color: #f9f236;
       text-shadow: 2px 2px 4px #000;
       text-align: center;
+      padding: 0 20px;
       transition: opacity 0.8s ease-in-out;
     }
 
@@ -62,13 +80,22 @@
       font-size: 2.8em;
     }
 
+    .about {
+      padding: 30px 20px;
+      text-align: center;
+    }
+
     .about-description {
       max-width: 700px;
       margin: 20px auto;
       font-size: 1em;
-      text-align: center;
       color: #f9f236;
       line-height: 1.6;
+    }
+
+    .about a {
+      color: #f9f236;
+      text-decoration: underline;
     }
 
     .portfolio {
@@ -79,7 +106,8 @@
 
     .portfolio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      /* min(100%, 400px) stops the grid overflowing on narrow phones */
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
       gap: 30px;
       padding: 30px;
     }
@@ -99,19 +127,35 @@
       box-shadow: 0 0 15px #f9f236;
     }
 
-   .portfolio-item img {
-  width: 100%;
-  height: 250px; 
-  object-fit: cover; 
-  display: block;
-  margin-bottom: 10px;
-  filter: grayscale(70%);
-  transition: filter 0.3s ease;
-  border: 2px dashed #f9f236;
+    .portfolio-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 10px;
+      filter: grayscale(70%);
+      transition: filter 0.3s ease;
+      border: 2px dashed #f9f236;
     }
 
-    .portfolio-item:hover img {
+    .portfolio-item:hover img,
+    .portfolio-item:focus-visible img {
       filter: grayscale(0%);
+    }
+
+    .portfolio-item h3 {
+      font-size: 1.17em;
+    }
+
+    .portfolio-item .artist {
+      font-weight: bold;
+    }
+
+    .portfolio-item::after {
+      content: "\25B6  watch";
+      display: block;
+      margin-top: 8px;
+      font-size: 0.9em;
     }
 
     .showreel {
@@ -124,14 +168,35 @@
     }
 
     .showreel a {
+      display: inline-block;
       font-size: 1.2em;
       color: #f9f236;
       text-decoration: none;
+      border: 2px dashed #f9f236;
+      padding: 12px 24px;
+      transition: color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .showreel a:hover {
+      color: #ffffff;
+      box-shadow: 0 0 15px #f9f236;
     }
 
     .contact {
       text-align: center;
       padding: 40px 0;
+    }
+
+    .contact hr {
+      border: 0;
+      border-top: 1px dashed #f9f236;
+      margin: 0 auto 30px;
+      width: 60%;
+    }
+
+    .contact a {
+      color: #f9f236;
+      text-decoration: underline;
     }
 
     footer {
@@ -178,132 +243,187 @@
     .modal.show {
       display: flex;
     }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: 2px dashed #f9f236;
+      color: #f9f236;
+      font-size: 1.2em;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; }
+      section { transition: none; transform: none; }
+      .portfolio-item { transition: none; }
+      .portfolio-item:hover { transform: none; }
+    }
   </style>
+  <noscript>
+    <style>
+      section { opacity: 1; transform: none; }
+    </style>
+  </noscript>
 </head>
 <body>
   <header>
     <h1>~ Zac Main ~</h1>
     <nav>
       <ul>
-        <li><a href="#about">About</a></li>
         <li><a href="#showreel">Showreel</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#portfolio">Work</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="hero" id="about">
-    <h2>Making the things, you never knew you needed.</h2>
-  </section>
-
-  <section class="about-description">
-    <p>I'm Zac Main, a creative and dedicated filmmaker specializing in music video production and personal film projects. I bring stories to life with a distinct visual style and a passion for innovative storytelling.</p>
+  <section class="hero" id="top">
+    <h2>Making the things you never knew you needed.</h2>
   </section>
 
   <section id="showreel" class="showreel">
-    <h2><a href="https://youtu.be/5CRfA6Is5AM" target="_blank">SHOWREEL - CLICK TO WATCH</a></h2>
+    <h2><a href="https://youtu.be/5CRfA6Is5AM" target="_blank" rel="noopener" id="showreelLink">&#9654; Watch the showreel</a></h2>
   </section>
 
   <section id="portfolio" class="portfolio">
-    <h2>Portfolio</h2>
+    <h2>Work</h2>
     <div class="portfolio-grid">
-       <div class="portfolio-item" data-video="za6z2ZcJP3I">
-        <img src="images/Thumbnail WOMBAT.png" alt="Project Image">
-        <h3>Ordinary Apocalypse </h3><h4>by W.O.M.B.A.T</h4><p>Role: Director, DOP, Editor </p>
-         </div>
-      <div class="portfolio-item" data-video="1fZWqMjwHTw">
-        <img src="images/thumbnail downhill.JPG" alt="Project Image">
-        <h3>Down Hill</h3><h4>by The Ivy Walkers</h4><p>Role: Director, Editor</p>
-          </div>
-      <div class="portfolio-item" data-video="p1PrR_OWhmY">
-        <img src="images/RD FINAL THUMBNAIL.png" alt="Project Image">
-        <h3>You've Only Got Yourself To Blame</h3><h4>by Roy Darby</h4><p>Role: Director, Editor </p>
+      <div class="portfolio-item" data-video="za6z2ZcJP3I" tabindex="0" role="button" aria-label="Watch Ordinary Apocalypse by W.O.M.B.A.T">
+        <img src="images/Thumbnail WOMBAT.png" alt="Thumbnail for Ordinary Apocalypse by W.O.M.B.A.T">
+        <h3>Ordinary Apocalypse</h3><p class="artist">by W.O.M.B.A.T</p><p>Role: Director, DOP, Editor</p>
       </div>
-      <div class="portfolio-item" data-video="cfEiY2Mp7PE">
-        <img src="images/Balls thumbnail.jpg" alt="Project Image">
-        <h3>Balls, Balls, Balls</h3><h4>by ~</h4><p>Role: Editor</p>
+      <div class="portfolio-item" data-video="1fZWqMjwHTw" tabindex="0" role="button" aria-label="Watch Down Hill by The Ivy Walkers">
+        <img src="images/thumbnail downhill.JPG" alt="Thumbnail for Down Hill by The Ivy Walkers">
+        <h3>Down Hill</h3><p class="artist">by The Ivy Walkers</p><p>Role: Director, Editor</p>
       </div>
-      <div class="portfolio-item" data-video="7xFW7qfYVo4">
-        <img src="images/HGH.jpg" alt="Project Image">
-        <h3>She's a Nerd (Just Like Me)</h3><h4>by Handgrenade Hearts</h4><p>Role: Director, Editor</p>
-         </div>
-      <div class="portfolio-item" data-video="bjv8U92LaHk">
-        <img src="images/bw UNFINSHED thumbnail.png" alt="Project Image">
-        <h3>Broken Wings (the unfished film) </h3><h4>by The Ivy Walkers</h4><p>Role: Director, Editor</p>
+      <div class="portfolio-item" data-video="p1PrR_OWhmY" tabindex="0" role="button" aria-label="Watch You've Only Got Yourself To Blame by Roy Darby">
+        <img src="images/RD FINAL THUMBNAIL.png" alt="Thumbnail for You've Only Got Yourself To Blame by Roy Darby">
+        <h3>You've Only Got Yourself To Blame</h3><p class="artist">by Roy Darby</p><p>Role: Director, Editor</p>
       </div>
-      <div class="portfolio-item" data-video="81l8zJDXplI">
-        <img src="images/THUMBNAIL summer.JPG" alt="Project Image">
-        <h3>Summer Days</h3><h4>by The Ivy Walkers</h4><p>Role: Director, Editor</p>
-         </div>
-      <div class="portfolio-item" data-video="cHrX53ES8Mk">
-        <img src="images/thumbnail grape.jpg" alt="Project Image">
-        <h3>Grapefruit</h3><h4>by ORPHIX</h4><p>Role: Director, Editor</p>
+      <div class="portfolio-item" data-video="cfEiY2Mp7PE" tabindex="0" role="button" aria-label="Watch Balls, Balls, Balls">
+        <img src="images/Balls thumbnail.jpg" alt="Thumbnail for Balls, Balls, Balls">
+        <h3>Balls, Balls, Balls</h3><p class="artist">by ~</p><p>Role: Editor</p>
       </div>
-      <div class="portfolio-item" data-video="8WwvQWMgdAU">
-        <img src="images/thumbnail night cat.JPG" alt="Project Image">
-        <h3>Live at the Night Cat</h3><h4>By The Ivy Walkers</h4><p>Role: Director, Editor</p>
+      <div class="portfolio-item" data-video="7xFW7qfYVo4" tabindex="0" role="button" aria-label="Watch She's a Nerd (Just Like Me) by Handgrenade Hearts">
+        <img src="images/HGH.jpg" alt="Thumbnail for She's a Nerd (Just Like Me) by Handgrenade Hearts">
+        <h3>She's a Nerd (Just Like Me)</h3><p class="artist">by Handgrenade Hearts</p><p>Role: Director, Editor</p>
       </div>
-      <div class="portfolio-item" data-video="ye-twUXxbUo">
-        <img src="images/endless thumbnail.png" alt="Project Image">
+      <div class="portfolio-item" data-video="bjv8U92LaHk" tabindex="0" role="button" aria-label="Watch Broken Wings (the unfinished film) by The Ivy Walkers">
+        <img src="images/bw UNFINSHED thumbnail.png" alt="Thumbnail for Broken Wings (the unfinished film) by The Ivy Walkers">
+        <h3>Broken Wings (the unfinished film)</h3><p class="artist">by The Ivy Walkers</p><p>Role: Director, Editor</p>
+      </div>
+      <div class="portfolio-item" data-video="81l8zJDXplI" tabindex="0" role="button" aria-label="Watch Summer Days by The Ivy Walkers">
+        <img src="images/THUMBNAIL summer.JPG" alt="Thumbnail for Summer Days by The Ivy Walkers">
+        <h3>Summer Days</h3><p class="artist">by The Ivy Walkers</p><p>Role: Director, Editor</p>
+      </div>
+      <div class="portfolio-item" data-video="cHrX53ES8Mk" tabindex="0" role="button" aria-label="Watch Grapefruit by ORPHIX">
+        <img src="images/thumbnail grape.jpg" alt="Thumbnail for Grapefruit by ORPHIX">
+        <h3>Grapefruit</h3><p class="artist">by ORPHIX</p><p>Role: Director, Editor</p>
+      </div>
+      <div class="portfolio-item" data-video="8WwvQWMgdAU" tabindex="0" role="button" aria-label="Watch Live at the Night Cat by The Ivy Walkers">
+        <img src="images/thumbnail night cat.JPG" alt="Thumbnail for Live at the Night Cat by The Ivy Walkers">
+        <h3>Live at the Night Cat</h3><p class="artist">by The Ivy Walkers</p><p>Role: Director, Editor</p>
+      </div>
+      <div class="portfolio-item" data-video="ye-twUXxbUo" tabindex="0" role="button" aria-label="Watch Endless">
+        <img src="images/endless thumbnail.png" alt="Thumbnail for Endless">
         <h3>Endless</h3><p>Role: Director, Editor</p>
       </div>
-      <div class="portfolio-item" data-video="nhcy6MMZZ_4">
-        <img src="images/thumbnail render.JPG" alt="Project Image">
+      <div class="portfolio-item" data-video="nhcy6MMZZ_4" tabindex="0" role="button" aria-label="Watch Blender_Render.OBJ">
+        <img src="images/thumbnail render.JPG" alt="Thumbnail for Blender_Render.OBJ">
         <h3>Blender_Render.OBJ</h3><p>Role: Director, Editor, 3D Artist</p>
       </div>
-      <div class="portfolio-item" data-video="mPp0OqyPd5s">
-        <img src="images/thumbnail right rar.JPG" alt="Project Image">
+      <div class="portfolio-item" data-video="mPp0OqyPd5s" tabindex="0" role="button" aria-label="Watch the_right_choice.rar">
+        <img src="images/thumbnail right rar.JPG" alt="Thumbnail for the_right_choice.rar">
         <h3>the_right_choice.rar</h3><p>Role: Director, Editor</p>
       </div>
     </div>
   </section>
 
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p class="about-description">I'm Zac Main, a filmmaker making music videos and personal films. I direct, I edit, and I like the results a bit strange, a bit loud, and hard to mistake for anyone else's.</p>
+    <p><a href="images/cover letter.pdf" download>Cover letter (PDF)</a></p>
+  </section>
+
   <section id="contact" class="contact">
-    <hr style="border: 1px dashed #f9f236; margin: 30px auto; width: 60% auto;">
-  <h2>Contact Me</h2>
-  <p>Email: zacbmx60@gmail.com</p>
-    <p1>Insta: zac_personal_main</p1>
-  <p><a href="images/cover letter.pdf" download style="color: #f9f236; text-decoration: underline;">Download Cover Letter</a></p>
-</section>
+    <hr>
+    <h2>Contact Me</h2>
+    <p>Email: <a href="mailto:zacbmx60@gmail.com">zacbmx60@gmail.com</a></p>
+    <p>Instagram: <a href="https://www.instagram.com/zac_personal_main/" target="_blank" rel="noopener">@zac_personal_main</a></p>
+  </section>
 
-<footer>
-  <p>&copy; 2025 Zac Main. All rights reserved. | Self~Titled</p>
-</footer>
+  <footer>
+    <p>&copy; 2025&ndash;2026 Zac Main. All rights reserved. | Self~Titled</p>
+  </footer>
 
-
-  <div class="modal" id="videoModal">
-    <iframe id="modalIframe" src="" frameborder="0" allowfullscreen></iframe>
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Video player">
+    <button class="modal-close" id="modalClose" aria-label="Close video">&#10005;</button>
+    <iframe id="modalIframe" title="Video player" src="" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
   </div>
 
   <script>
-    document.addEventListener('scroll', function() {
+    // Reveal sections on scroll, and once on load so the top of the page isn't left invisible
+    function revealSections() {
       document.querySelectorAll('section').forEach(section => {
         const rect = section.getBoundingClientRect();
         if (rect.top < window.innerHeight - 100) {
           section.classList.add('visible');
         }
       });
-    });
+    }
+    document.addEventListener('scroll', revealSections);
+    window.addEventListener('load', revealSections);
+    revealSections();
 
     const modal = document.getElementById("videoModal");
     const iframe = document.getElementById("modalIframe");
+    const closeBtn = document.getElementById("modalClose");
+    let lastFocused = null;
+
+    function openVideo(videoId) {
+      lastFocused = document.activeElement;
+      iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+      modal.classList.add("show");
+      closeBtn.focus();
+    }
+
+    function closeVideo() {
+      iframe.src = "";
+      modal.classList.remove("show");
+      if (lastFocused) lastFocused.focus();
+    }
 
     document.querySelectorAll(".portfolio-item").forEach(item => {
-      item.addEventListener("click", () => {
+      const open = () => {
         const videoId = item.getAttribute("data-video");
-        if (videoId) {
-          iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-          modal.classList.add("show");
+        if (videoId) openVideo(videoId);
+      };
+      item.addEventListener("click", open);
+      item.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
         }
       });
     });
 
+    // Showreel opens in the same player; the link still works if JS is off
+    document.getElementById("showreelLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      openVideo("5CRfA6Is5AM");
+    });
+
     modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        iframe.src = "";
-        modal.classList.remove("show");
-      }
+      if (e.target === modal) closeVideo();
+    });
+    closeBtn.addEventListener("click", closeVideo);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("show")) closeVideo();
     });
   </script>
 </body>
